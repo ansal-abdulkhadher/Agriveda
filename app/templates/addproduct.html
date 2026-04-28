@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Essentials</title>
+    <!-- Tailwind CSS CDN link -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+    <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-lg shadow-lg">
+        <div class="mb-4">
+            <a href="javascript:history.back()" class="text-indigo-600 hover:underline">
+                ← Back
+            </a>
+        </div>
+
+        <div class="max-w-2xl mx-auto bg-white p-8 mt-10 rounded-lg shadow-lg">
+            <div class="mb-4">
+                <a href="/prod_history/" class="text-indigo-600 hover:underline">
+                    Purchase history
+                </a>
+            </div>
+
+        <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">Add New Essential Item</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="mb-4">
+                <label for="product_Name" class="block text-gray-700 font-medium">product_Name:</label>
+                <input type="text" id="product_Name" name="product_Name" required class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="mb-4">
+                <label for="stock" class="block text-gray-700 font-medium">Stock:</label>
+                <input type="text" id="stock" name="stock" required class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            
+            <div class="mb-4">
+                <label for="category" class="block text-gray-700 font-medium">Category:</label>
+                <select id="category" name="category" required class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="Grocery">Grocery</option>
+                    <option value="crop">crop</option>
+                    <option value="Vegetables">Vegetables</option>
+                    <option value="seed">seed</option>
+                    <option value="fertilizer">fertilizer</option>
+                    <option value="fruit">fruit</option>
+                 
+
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label for="price" class="block text-gray-700 font-medium">Price:</label>
+                <input type="number" id="price" name="price" required class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="mb-4">
+                <label for="des" class="block text-gray-700 font-medium">Description:</label>
+                <textarea id="des" name="des" required class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+            </div>
+
+            <div class="mb-4">
+                <label for="pic" class="block text-gray-700 font-medium">Picture:</label>
+                <input type="file" id="pic" name="pic" class="w-full mt-2 p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+
+            <div class="mt-6 text-center">
+                <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-md font-semibold hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">Save Item</button>
+            </div>
+        </form>
+
+        <!-- Optional: Display any error messages -->
+        {% if form.errors %}
+            <div class="mt-4 bg-red-100 text-red-700 p-3 rounded-md">
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

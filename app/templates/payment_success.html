@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<body style="text-align:center;">
+    <h2 style="color:green;">Payment Successful!</h2>
+
+    <p>Order ID: {{ transaction.order_id }}</p>
+    <p>Payment ID: {{ transaction.payment_id }}</p>
+    <p>Product: {{ transaction.product.name }}</p>
+
+    <a href="/home/" class="btn btn-primary">Back to Home</a>
+</body>
+</html>

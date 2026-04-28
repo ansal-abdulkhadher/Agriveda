@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Order Successful</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5 p-4 bg-white shadow rounded">
+    <h2 class="text-success">Payment Successful! 🎉</h2>
+    <p>Order ID: <strong>{{ order.order_id }}</strong></p>
+    <p>Payment ID: <strong>{{ order.payment_id }}</strong></p>
+    <p>Amount Paid: <strong>₹{{ order.amount }}</strong></p>
+
+    <hr>
+
+    <h4>Your Delivery Agent</h4>
+
+    <p><strong>Name:</strong> {{ order.delivery_agent_name }}</p>
+    <p><strong>Phone:</strong> {{ order.delivery_agent_phone }}</p>
+
+    <hr>
+
+    <a href="/" class="btn btn-primary">Return Home</a>
+</div>
+
+</body>
+</html>

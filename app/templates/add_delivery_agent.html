@@ -1,0 +1,130 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Delivery Agent | AgriVeda Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
+        
+        /* --- LAYOUT CONTAINER --- */
+        .wrapper { display: flex; width: 100%; align-items: stretch; }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            min-width: 260px; max-width: 260px; background: #2c3e50; color: #fff; min-height: 100vh; transition: all 0.3s;
+        }
+        #sidebar .brand { padding: 20px; text-align: center; font-size: 24px; font-weight: 700; background: #1a252f; color: #2ecc71; border-bottom: 1px solid #34495e; }
+        #sidebar a { padding: 15px 25px; text-decoration: none; font-size: 16px; color: #bdc3c7; display: block; border-left: 4px solid transparent; transition: 0.2s; }
+        #sidebar a:hover { color: #fff; background: #34495e; border-left: 4px solid #2ecc71; }
+        
+        /* Active State */
+        #sidebar a.active-page { color: #fff; background: #34495e; border-left: 4px solid #2ecc71; }
+        
+        #sidebar i { width: 25px; margin-right: 10px; text-align: center; }
+
+        /* --- CONTENT --- */
+        #content { width: 100%; padding: 40px; min-height: 100vh; }
+
+        /* Form Card */
+        .form-card { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08); 
+            max-width: 600px; 
+            margin: 20px auto 0; /* Center horizontally, space from top */
+            border-top: 5px solid #3498db; /* Blue accent */
+        }
+        
+        .form-label { font-weight: 600; color: #555; margin-top: 15px; }
+        .form-control { padding: 12px; border-radius: 8px; border: 1px solid #dfe6e9; }
+        .form-control:focus { border-color: #3498db; box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); }
+        
+        .form-check-input:checked { background-color: #2ecc71; border-color: #2ecc71; }
+        
+        .btn-submit { 
+            background: #3498db; 
+            color: white; 
+            width: 100%; 
+            padding: 12px; 
+            border: none; 
+            border-radius: 8px; 
+            font-weight: 700; 
+            margin-top: 30px; 
+            transition: 0.3s; 
+        }
+        .btn-submit:hover { background: #2980b9; transform: translateY(-2px); }
+
+        @media (max-width: 768px) { #sidebar { margin-left: -260px; } #sidebar.active { margin-left: 0; } #content { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <div class="brand"><i class="fas fa-leaf"></i> AgriVeda</div>
+        <a href="{% url 'admindash' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'userlist' %}"><i class="fas fa-users"></i> Users</a>
+        <a href="{% url 'feedlist' %}"><i class="fas fa-comment-dots"></i> Feedbacks</a>
+        
+        <a href="{% url 'addpesti' %}"><i class="fas fa-box-open"></i> Add Product</a>
+        
+        <a href="{% url 'admin_delivery_agent_list' %}" class="active-page"><i class="fas fa-truck"></i> Delivery Agents</a>
+        <a href="{% url 'sales_report' %}"><i class="fas fa-file-pdf"></i> Sales Report</a>
+        <a href="{% url 'logout' %}" class="text-danger mt-5"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <div id="content">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <button type="button" id="sidebarCollapse" class="btn btn-dark d-md-none"><i class="fas fa-bars"></i></button>
+            
+            <a href="{% url 'admin_delivery_agent_list' %}" class="btn btn-outline-secondary rounded-pill px-4">
+                <i class="fas fa-arrow-left me-2"></i> Back to Agents
+            </a>
+        </div>
+
+        <div class="form-card">
+            <h4 class="mb-4 text-center text-dark fw-bold">Add Delivery Agent</h4>
+            
+            <form action="" method="post">
+                {% csrf_token %}
+                
+                <div class="mb-3">
+                    <label class="form-label">Agent Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="e.g. Rahul Kumar" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="number" name="phone" class="form-control" placeholder="9876543210" required>
+                </div>
+
+                <div class="form-check mt-4 p-3 border rounded bg-light">
+                    <input class="form-check-input" type="checkbox" name="is_available" id="availCheck" checked>
+                    <label class="form-check-label ms-2 fw-bold text-success" for="availCheck">
+                        <i class="fas fa-check-circle"></i> Mark as Available
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-submit">Save Agent</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#sidebarCollapse').on('click', function () {
+            $('#sidebar').toggleClass('active');
+        });
+    });
+</script>
+
+</body>
+</html>

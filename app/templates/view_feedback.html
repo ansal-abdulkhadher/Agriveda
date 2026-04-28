@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previous Feedbacks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-3/4">
+        <h2 class="text-2xl font-semibold text-center mb-6 text-gray-800">Your Previous Feedback</h2>
+
+        {% if user_feedbacks %}
+            <div class="space-y-4">
+                {% for feedback in user_feedbacks %}
+                    <div class="p-4 border rounded-lg shadow-md bg-gray-50">
+                        <p class="text-gray-600"><strong>Rating:</strong> {{ feedback.rating }}/5</p>
+                        <p class="text-gray-600"><strong>Comments:</strong> {{ feedback.comments }}</p>
+                        {% if feedback.farmer %}
+                            <p class="text-gray-600"><strong>To Farmer:</strong> {{ feedback.farmer.name }}</p>
+                        {% else %}
+                            <p class="text-gray-600 text-blue-500"><strong>Sent to Admin</strong></p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center text-gray-500">You haven't posted any feedback yet.</p>
+        {% endif %}
+
+        <!-- Back Button -->
+        <div class="mt-6 text-center">
+            <a href="{% url 'feedback' %}" 
+                class="bg-blue-600 text-white p-3 rounded-md hover:bg-blue-700">
+                Back to Feedback
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

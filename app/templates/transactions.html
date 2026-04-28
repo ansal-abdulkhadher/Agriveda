@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Transactions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        h2 {
+            margin-top: 40px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .section {
+            margin-bottom: 60px;
+        }
+    </style>
+</head>
+<body>
+    <p><a href="{% url 'admindash' %}" style="text-decoration: none; color: #337ab7;">&larr; Back to Dashboard</a></p>
+    <div class="section">
+    <h1>All Transactions</h1>
+    
+        <h2>Machine Rental Transactions</h2>
+        {% if machine_tx %}
+        <table>
+            <tr>
+                <th>Machine ID</th>
+                <th>Buyer</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Order ID</th>
+                <th>Date</th>
+            </tr>
+            {% for tx in machine_tx %}
+            <tr>
+                <td>{{ tx.products.bike_id }}</td>
+                <td>{{ tx.user.name }}</td>
+                <td>{{ tx.quantity }}</td>
+                <td>₹{{ tx.amount }}</td>
+                <td>{{ tx.order_id }}</td>
+                <td>{{ tx.created_at|date:"d M Y, H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No machine transactions available.</p>
+        {% endif %}
+    </div>
+
+    <div class="section">
+        <h2>Pesticide Transactions</h2>
+        {% if pesti_tx %}
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Buyer Email</th>
+                <th>Quantity</th>
+                <th>Amount</th>
+                <th>Order ID</th>
+                <th>Date</th>
+            </tr>
+            {% for tx in pesti_tx %}
+            <tr>
+                <td>{{ tx.products.name }}</td>
+                <td>{{ tx.email }}</td>
+                <td>{{ tx.quantity }}</td>
+                <td>₹{{ tx.amount }}</td>
+                <td>{{ tx.order_id }}</td>
+                <td>{{ tx.created_at|date:"d M Y, H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>No pesticide transactions available.</p>
+        {% endif %}
+    </div>
+
+</body>
+</html>

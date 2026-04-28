@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Analysis Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f8ef;
+            display: flex;
+            justify-content: center;
+            padding-top: 40px;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            width: 420px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+        .result {
+            background: #d4f5d2;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 16px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Plant Analysis</h2>
+
+{% if uploaded_image_url %}
+<img src="{{ uploaded_image_url }}" alt="Uploaded Image">
+{% endif %}
+
+    {% if predictions %}
+        <div class="result">{{ predictions }}</div>
+    {% endif %}
+</div>
+
+</body>
+</html>

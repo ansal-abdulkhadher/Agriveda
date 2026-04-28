@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-8">
+
+    <div class="max-w-xl mx-auto bg-white p-6 rounded-lg shadow-lg">
+        <h2 class="text-2xl font-semibold text-center text-gray-800 mb-4">Admin Reports</h2>
+
+        <div class="space-y-4">
+            <a href="{% url 'sales_report' %}" class="block text-center bg-blue-500 text-white py-3 rounded-md hover:bg-blue-600">
+                Download Sales & Transaction Report 📊
+            </a>
+            <a href="{% url 'feedback_report' %}" class="block text-center bg-green-500 text-white py-3 rounded-md hover:bg-green-600">
+                Download Feedback & User Satisfaction Report 💬
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>

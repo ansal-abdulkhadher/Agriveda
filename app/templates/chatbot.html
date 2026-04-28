@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chatbot - Modern UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #1e1e2f, #0d0d13);
+      color: #e0e0e0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #chatbot-container {
+      width: 450px;
+      height: 600px;
+      background: rgba(30, 30, 46, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #chatbot-header {
+      background: linear-gradient(90deg, #4e54c8, #8f94fb);
+      padding: 15px 20px;
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    #close-chatbot {
+      position: absolute;
+      right: 20px;
+      top: 12px;
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    #chatbot-messages {
+      flex-grow: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scroll-behavior: smooth;
+    }
+    .message {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 18px;
+      line-height: 1.4;
+      font-size: 15px;
+      animation: fadeIn 0.3s ease;
+      word-wrap: break-word;
+    }
+    .message.user {
+      background: linear-gradient(135deg, #4e54c8, #8f94fb);
+      color: #fff;
+      align-self: flex-end;
+      box-shadow: 0 0 10px rgba(142, 150, 251, 0.5);
+    }
+    .message.bot {
+      background: #2d2f3f;
+      color: #f1f1f1;
+      align-self: flex-start;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .chat-input-container {
+      display: flex;
+      padding: 15px;
+      background-color: rgba(20, 20, 30, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .chat-input {
+      flex-grow: 1;
+      padding: 10px 15px;
+      border-radius: 20px;
+      border: none;
+      background-color: #2d2f3f;
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+    .send-button {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: white;
+      border: none;
+      margin-left: 10px;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      font-size: 18px;
+    }
+    .send-button:hover {
+      transform: scale(1.1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="chatbot-container">
+    <div id="chatbot-header">
+      Chatbot
+      <button id="close-chatbot">×</button>
+    </div>
+    <div id="chatbot-messages"></div>
+    <div class="chat-input-container">
+      <input id="chat-input" class="chat-input" type="text" placeholder="Type your message..." />
+      <button id="send-chat" class="send-button">➤</button>
+    </div>
+  </div>
+
+  <script>
+    const sendButton = document.getElementById('send-chat');
+    const chatInput = document.getElementById('chat-input');
+    const chatbotMessages = document.getElementById('chatbot-messages');
+    const closeButton = document.getElementById('close-chatbot');
+    const chatbotContainer = document.getElementById('chatbot-container');
+
+    closeButton.addEventListener('click', () => {
+      chatbotContainer.style.display = 'none';
+    });
+
+    sendButton.addEventListener('click', sendMessage);
+    chatInput.addEventListener('keypress', e => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function sendMessage() {
+      const userMessage = chatInput.value.trim();
+      if (userMessage === '') return;
+
+      displayMessage(userMessage, 'user');
+      chatInput.value = '';
+
+      fetch('/chatbot/', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRFToken': '{{ csrf_token }}'
+        },
+        body: JSON.stringify({ message: userMessage })
+      })
+      .then(response => response.json())
+      .then(data => {
+        displayMessage(data.response, 'bot');
+      })
+      .catch(() => {
+        displayMessage("Oops! Something went wrong.", 'bot');
+      });
+    }
+
+    function displayMessage(message, sender) {
+      const msg = document.createElement('div');
+      msg.classList.add('message', sender);
+      msg.textContent = message;
+      chatbotMessages.appendChild(msg);
+      chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌿 Plant Growth & Disease Detector</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffffcc;
+            backdrop-filter: blur(10px);
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 420px;
+        }
+
+        h2 {
+            color: #2f5d34;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #4caf50;
+            border-radius: 10px;
+            background-color: #f9fff7;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        button {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        .result {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 10px;
+            color: #1b5e20;
+            font-size: 15px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .uploaded-img-box {
+            margin-top: 15px;
+            padding: 10px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .uploaded-img-box img {
+            max-width: 100%;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🌱 Upload a Plant Image</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="image" accept="image/*" required>
+        <button type="submit">Analyze Plant</button>
+    </form>
+
+    {% if predictions %}
+        <hr>
+
+        <h3>Uploaded Image:</h3>
+        <div class="uploaded-img-box">
+            <img src="{{ uploaded_image_url }}" alt="Uploaded Image">
+        </div>
+
+        <h3>Result:</h3>
+        <div class="result">{{ predictions }}</div>
+    {% endif %}
+
+    <footer style="margin-top:20px; font-size:12px; color:#558b2f;">
+        Powered by AI • Plant Growth Analyzer
+    </footer>
+</div>
+
+</body>
+</html>

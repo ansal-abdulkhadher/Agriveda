@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Shopping Cart</title>
+
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .cart-title {
+            text-align: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 40px;
+        }
+
+        .cart-header, .cart-item {
+            display: grid;
+            grid-template-columns: 3fr 1fr 1fr 1fr 0.5fr;
+            padding: 15px 20px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cart-header {
+            background-color: #e9ecef;
+            font-weight: bold;
+            color: #495057;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .cart-item {
+            background-color: #fff;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            transition: box-shadow 0.2s;
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .item-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .item-price {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        .cart-summary {
+            background-color: #e9f7ef;
+            border: 1px solid #28a745;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grand-total-display {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .checkout-btn {
+            background-color: #dc3545;
+            color: white;
+            font-size: 1.3em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .checkout-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container cart-container">
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary mb-4">← Continue Shopping</a>
+
+    <h1 class="cart-title">🛒 Your Shopping Cart</h1>
+
+    {% if cart_items %}
+        <div class="cart-header">
+            <div>Product</div>
+            <div>Price</div>
+            <div>Qty</div>
+            <div>Total</div>
+            <div>Action</div>
+        </div>
+
+        {% for item in cart_items %}
+        <div class="cart-item">
+            <div class="product-info">
+                {% if item.products.pic %}
+                    <img src="{{ item.products.pic.url }}" class="product-image" alt="{{ item.products.name }}">
+                {% endif %}
+                <div>
+                    <div class="item-name">{{ item.products.name }}</div>
+                    <!-- Essentials.des -->
+                    <p class="text-secondary">{{ item.products.des|truncatechars:70 }}</p>
+                </div>
+            </div>
+
+            <!-- Essentials.price -->
+            <div class="item-price">₹{{ item.products.price }}</div>
+
+            <div>{{ item.quantity }}</div>
+
+            <div>₹{{ item.total_price }}</div>
+
+            <div>
+                <a href="{% url 'delete_item' item.id %}" class="btn btn-sm btn-danger">
+                    <i class="fa fa-trash"></i>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="cart-summary">
+            <div class="grand-total-display">
+                Grand Total: <span class="text-danger">₹{{ grand_total }}</span>
+            </div>
+
+            <button
+                id="checkout-all-button"
+                class="checkout-btn"
+                data-total="{{ grand_total }}">
+                Proceed to Payment
+            </button>
+        </div>
+
+    {% else %}
+        <h3 class="text-center text-secondary">Your cart is empty</h3>
+    {% endif %}
+</div>
+
+<script>
+const checkoutBtn = document.getElementById("checkout-all-button");
+
+if (checkoutBtn) {
+    checkoutBtn.addEventListener("click", function () {
+
+        const total = parseFloat(this.getAttribute("data-total"));
+
+        if (isNaN(total) || total <= 0) {
+            alert("Cart is empty.");
+            return;
+        }
+
+        if (!confirm(`Do you want to proceed with a payment of ₹${total}?`)) {
+            return;
+        }
+
+        // Fake Razorpay-like payment delay
+        setTimeout(() => {
+
+            const fakeOrderId = "ORDER_" + Math.floor(Math.random() * 900000 + 100000);
+            const fakePaymentId = "PAY_" + Math.floor(Math.random() * 900000 + 100000);
+
+            alert(
+                "Dummy Payment Successful!\nOrder ID: " +
+                fakeOrderId + "\nPayment ID: " + fakePaymentId
+            );
+
+            // Send POST request to Django
+            fetch("{% url 'confirm_payment_all' %}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded",
+                    "X-CSRFToken": "{{ csrf_token }}"
+                },
+                body: `order_id=${fakeOrderId}&payment_id=${fakePaymentId}`
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.status === "success") {
+                    alert("Order confirmed successfully!");
+                    window.location.href = "/";
+                } else {
+                    alert("Payment confirmation failed!");
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                alert("An error occurred.");
+            });
+
+        }, 1500);
+    });
+}
+</script>
+
+</body>
+</html>

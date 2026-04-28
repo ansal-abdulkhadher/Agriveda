@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a New Bike</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color:rgba(255, 247, 0, 0.82);
+         
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background:black;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+            animation: glowing-shadow 3s infinite;
+        
+            
+        }
+        div {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color:white;
+        }
+        input, textarea, button {
+            width: 96%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        input[type="file"] {
+            padding: 3px;
+        }
+        button {
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            
+            
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        p {
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #555;
+        }
+
+        
+        @keyframes glowing-shadow {
+            0% {
+                box-shadow: 0 0 10px 2px white;
+            }
+            50% {
+                box-shadow: 0 0 20px 5px white;
+            }
+            100% {
+                box-shadow: 0 0 10px 2px whiteyellow;
+            }
+        }
+
+        .back {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+        }
+    
+        .back-arrow {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+    
+        .back-arrow:hover {
+            color: #007BFF;
+        }
+    
+        .arrow-icon {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            border-left: 2px solid #333;
+            border-bottom: 2px solid #333;
+            transform: rotate(45deg);
+            transition: border-color 0.3s;
+        }
+    
+        .back-arrow:hover .arrow-icon {
+            border-color: #007BFF;
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="back">
+        <a href="/admindash/" class="back-arrow">
+            <span class="arrow-icon"></span>
+            Back
+        </a>
+        </div>
+    <h1>Add Rent machine</h1>
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div>
+            <label for="bike_id">Machin ID:</label>
+            <input type="text" id="bike_id" name="bike_id" required>
+        </div>
+          
+        
+            <label for="contact_person">Contact No.:</label>
+            <input type="text" id="contact_person" name="contact_person" pattern="\d{10}" title="Please enter a valid 10-digit contact number" required>
+        </div>
+        <div>
+            <label for="features">Features:</label>
+            <textarea id="features" name="features" rows="4" required></textarea>
+        </div>
+        <div>
+            <label for="rentperday">Rent Per Day:</label>
+            <input type="number" id="rentperday" name="rentperday" step="0.01" min="0" required>
+        </div>
+        <div>
+            <label for="bike_pic">machine Picture:</label>
+            <input type="file" id="bike_pic" name="bike_pic" accept="image/*" required>
+        </div>
+        <p>Available Date</p>
+        <div>
+            <label for="fromdate">From Date:</label>
+            <input type="date" id="fromdate" name="fromdate" required>
+        </div>
+        <div>
+            <label for="todate">To Date:</label>
+            <input type="date" id="todate" name="todate" required>
+        </div>
+        <button type="submit" id="but">Add Machin</button>
+    </form>
+</body>
+</html>

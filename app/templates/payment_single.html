@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+</head>
+<body>
+    <h2 style="text-align:center;">Pay for {{ product.name }}</h2>
+    <h3 style="text-align:center;">Amount: ₹{{ product.price }}</h3>
+
+    <form action="/payment-verify/" method="POST">
+        {% csrf_token %}
+        <script
+            src="https://checkout.razorpay.com/v1/checkout.js"
+            data-key="{{ key_id }}"
+            data-amount="{{ amount }}"
+            data-order_id="{{ order_id }}"
+            data-currency="INR"
+            data-name="Agri Store"
+            data-description="Buy Now Payment"
+            data-theme.color="#0F9D58"
+        ></script>
+        <input type="hidden" name="hidden">
+    </form>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Login</title>
+    <script src="https://cdn.tailwindcss.com"></script> <!-- Tailwind CSS CDN -->
+</head>
+
+<body class="bg-cyan-800 h-screen flex justify-center items-center">
+
+    <div class="bg-white p-10 rounded-lg shadow-lg w-96">
+        <h3 class="text-3xl font-medium text-center text-gray-700 mb-8">Farmer Login</h3>
+
+        <form method="POST" onsubmit="return validateForm()">
+            {% csrf_token %} 
+            
+            <!-- Email -->
+            <div class="mb-6">
+                <label for="email" class="block text-sm font-medium text-gray-600">Email</label>
+                <input type="email" id="email" name="email" placeholder="Your Email" class="w-full px-4 py-3 mt-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                <p id="emailError" class="text-red-500 text-sm hidden">Invalid email format</p>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-6">
+                <label for="password" class="block text-sm font-medium text-gray-600">Password</label>
+                <input type="password" id="password" name="password" placeholder="Your Password" class="w-full px-4 py-3 mt-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                <p id="passwordError" class="text-red-500 text-sm hidden">Password must be at least 8 characters</p>
+            </div>
+
+            <!-- Login Button -->
+            <button type="submit" class="w-full py-3 bg-blue-600 text-white rounded-lg text-lg font-semibold hover:bg-blue-700 focus:outline-none">Log In</button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="mt-4 text-center">
+            <p class="text-sm text-gray-600">Don't have an account? <a href="/frreg" class="text-blue-500 hover:text-blue-700">Sign Up</a></p>
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+
+            let emailError = document.getElementById("emailError");
+            let passwordError = document.getElementById("passwordError");
+
+            let isValid = true;
+
+            // Email Validation (Regex)
+            let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            if (!emailPattern.test(email)) {
+                emailError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                emailError.classList.add("hidden");
+            }
+
+            // Password Validation (Minimum 8 characters)
+            if (password.length < 8) {
+                passwordError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                passwordError.classList.add("hidden");
+            }
+
+            return isValid;
+        }
+    </script>
+
+</body>
+
+</html>

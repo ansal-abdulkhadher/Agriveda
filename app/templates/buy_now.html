@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buy Now</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+
+<h2>{{ product.name }}</h2>
+<p>Price: ₹ {{ product.price }}</p>
+
+<img src="{{ product.pic.url }}" width="200">
+
+<br><br>
+
+<button id="payBtn" style="padding: 10px 20px; background: green; color: white;">
+    Pay Now
+</button>
+
+<script>
+document.getElementById("payBtn").onclick = () => {
+
+    fetch("/create-order/", {
+        method: "POST"
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        var options = {
+            "key": data.key,
+            "amount": data.amount,
+            "currency": "INR",
+            "name": "Farm Store",
+            "description": "Payment for {{ product.name }}",
+            "order_id": data.order_id,
+
+            "handler": function (response) {
+
+                fetch("/verify-payment/", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify(response)
+                })
+                .then(r => r.json())
+                .then(result => {
+                    if (result.success) {
+                        alert("Payment Successful!");
+                        window.location.href = "/productlist/"; 
+                    } else {
+                        alert("Payment Failed!");
+                    }
+                });
+            }
+        };
+
+        var r = new Razorpay(options);
+        r.open();
+    });
+};
+</script>
+
+</body>
+</html>

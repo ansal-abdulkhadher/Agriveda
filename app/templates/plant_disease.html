@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Disease Detector</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      text-align: center;
+    }
+    .upload-box {
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .upload-box:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    img#preview {
+      width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+      display: none;
+    }
+    .btn {
+      background: linear-gradient(135deg, #43e97b, #38f9d7);
+      color: black;
+      font-weight: 600;
+      border: none;
+      border-radius: 25px;
+      padding: 10px 25px;
+      margin-top: 15px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2 class="text-2xl font-semibold mb-2">🌿 Plant Disease Detector</h2>
+    <p class="text-sm opacity-80">Upload a leaf image to detect the disease</p>
+
+    <form id="uploadForm" enctype="multipart/form-data">
+      <label for="image" class="upload-box">
+        <span id="fileLabel">📁 Click or drop image here</span>
+        <input type="file" id="image" name="image" accept="image/*" class="hidden">
+        <img id="preview" />
+      </label>
+      <button type="submit" class="btn">Detect Disease</button>
+    </form>
+
+    <div id="result" class="result">
+      <h3 class="text-lg font-bold">Result:</h3>
+      <p id="diseaseName" class="mt-2"></p>
+      <p id="description" class="mt-1 text-sm opacity-80"></p>
+    </div>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('image');
+    const preview = document.getElementById('preview');
+    const fileLabel = document.getElementById('fileLabel');
+    const resultBox = document.getElementById('result');
+    const diseaseName = document.getElementById('diseaseName');
+    const description = document.getElementById('description');
+
+    // Preview selected image
+    fileInput.addEventListener('change', (event) => {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          preview.src = e.target.result;
+          preview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+        fileLabel.textContent = file.name;
+      }
+    });
+
+    // Handle form submission
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) {
+        alert('Please select an image first.');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('image', file);
+
+      fetch('/predict_disease/', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        resultBox.style.display = 'block';
+        diseaseName.textContent = data.disease;
+        description.textContent = data.description;
+      })
+      .catch(error => {
+        resultBox.style.display = 'block';
+        diseaseName.textContent = "Error detecting disease.";
+        description.textContent = "";
+      });
+    });
+  </script>
+</body>
+</html>

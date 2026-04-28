@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product | AgriVeda Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; overflow-x: hidden; }
+        
+        .wrapper { display: flex; width: 100%; align-items: stretch; }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            min-width: 260px; max-width: 260px; background: #2c3e50; color: #fff; min-height: 100vh; transition: all 0.3s;
+        }
+        #sidebar .brand { padding: 20px; text-align: center; font-size: 24px; font-weight: 700; background: #1a252f; color: #2ecc71; border-bottom: 1px solid #34495e; }
+        #sidebar a { padding: 15px 25px; text-decoration: none; font-size: 16px; color: #bdc3c7; display: block; border-left: 4px solid transparent; transition: 0.2s; }
+        #sidebar a:hover { color: #fff; background: #34495e; border-left: 4px solid #2ecc71; }
+        
+        /* Active State */
+        #sidebar a.active-page { color: #fff; background: #34495e; border-left: 4px solid #2ecc71; }
+        
+        #sidebar i { width: 25px; margin-right: 10px; text-align: center; }
+
+        /* --- CONTENT --- */
+        #content { width: 100%; padding: 40px; min-height: 100vh; }
+
+        .form-card { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); max-width: 800px; margin: 0 auto; border-top: 5px solid #2ecc71; }
+        .form-label { font-weight: 600; color: #555; margin-top: 10px; }
+        .form-control, .form-select { padding: 12px; border-radius: 8px; border: 1px solid #dfe6e9; }
+        .form-control:focus { border-color: #2ecc71; box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2); }
+        .btn-submit { background: #2ecc71; color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: 700; margin-top: 20px; transition: 0.3s; }
+        .btn-submit:hover { background: #27ae60; }
+
+        @media (max-width: 768px) { #sidebar { margin-left: -260px; } #sidebar.active { margin-left: 0; } #content { padding: 20px; } }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <nav id="sidebar">
+        <div class="brand"><i class="fas fa-leaf"></i> AgriVeda</div>
+        <a href="{% url 'admindash' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+        <a href="{% url 'userlist' %}"><i class="fas fa-users"></i> Users</a>
+        <a href="{% url 'feedlist' %}"><i class="fas fa-comment-dots"></i> Feedbacks</a>
+        
+        <a href="{% url 'addpesti' %}" class="active-page"><i class="fas fa-box-open"></i> Add Product</a>
+        
+        <a href="{% url 'admin_delivery_agent_list' %}"><i class="fas fa-truck"></i> Delivery Agents</a>
+        <a href="{% url 'sales_report' %}"><i class="fas fa-file-pdf"></i> Sales Report</a>
+        <a href="{% url 'logout' %}" class="text-danger mt-5"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </nav>
+
+    <div id="content">
+        <button type="button" id="sidebarCollapse" class="btn btn-dark d-md-none mb-4"><i class="fas fa-bars"></i> Menu</button>
+
+        <div class="form-card">
+            <h4 class="mb-4 text-center text-dark fw-bold">Add New Product</h4>
+            
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="form-label">Product Name</label>
+                        <input type="text" name="product_Name" class="form-control" placeholder="Ex: Neem Oil" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Category</label>
+                       <select name="category" class="form-select" required>
+    <option value="" disabled selected>Select a category...</option>
+    <option value="Pesticides">Pesticides</option>
+    <option value="Fertilizers">Fertilizers</option>
+    <option value="Insecticides">Insecticides</option>
+    <option value="Fungicides">Fungicides</option>
+    <option value="Herbicides">Herbicides</option>
+    <option value="Organic and Bio">Organic and Bio</option>
+    <option value="Tool / Machine">Tool / Machine</option>
+    <option value="Seeds">Seeds</option>
+    <option value="Other">Other</option>
+</select>
+                    </div>
+                </div>
+
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <label class="form-label">Price (₹)</label>
+                        <input type="number" name="price" class="form-control" placeholder="450" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Stock</label>
+                        <input type="number" name="stock" class="form-control" placeholder="50" required>
+                    </div>
+                </div>
+
+                <label class="form-label mt-2">Description</label>
+                <textarea name="des" class="form-control" rows="3" placeholder="Description..." required></textarea>
+
+                <label class="form-label mt-2">Image</label>
+                <input type="file" name="pic" class="form-control" accept="image/*" required>
+
+                <button type="submit" class="btn btn-submit">Save Product</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('#sidebarCollapse').on('click', function () {
+            $('#sidebar').toggleClass('active');
+        });
+    });
+</script>
+
+</body>
+</html>

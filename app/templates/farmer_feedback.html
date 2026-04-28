@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Feedbacks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded-lg shadow-md">
+        <h2 class="text-2xl font-semibold text-gray-800 text-center mb-4">Feedback from Users</h2>
+
+        <!-- Feedback List -->
+        <div class="space-y-4">
+            {% for feedback in feedbacks %}
+                <div class="p-4 border border-gray-300 rounded-md">
+                    <p><strong>Email:</strong> {{ feedback.email }}</p>
+                    <p><strong>Rating:</strong> {{ feedback.rating }}/5 ⭐ </p>
+                    <p><strong>Comments:</strong> {{ feedback.comments }}</p>
+
+                </div>
+            {% empty %}
+                <p class="text-center text-gray-500">No feedback available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
